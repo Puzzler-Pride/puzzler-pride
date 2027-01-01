@@ -30,7 +30,7 @@
     "astro-eslint-parser": "^3.2.0",
     "astro-icon": "^1.2.0",
     "eslint": "^10.17.0",
-    "eslint-plugin-astro": "^2.1.1",
+    "eslint-plugin-astro": "^3.2.3",
     "eslint-plugin-prettier": "^5.5.7",
     "globals": "^17.15.1",
     "prettier": "^3.10.3",
