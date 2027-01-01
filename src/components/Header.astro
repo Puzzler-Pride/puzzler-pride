@@ -21,15 +21,15 @@ const mastodonTitle = 'Go to @pride@puz.fun on Mastodon'
       <a href="/contribute">Contribute ({curYear + 1})</a>
     </li>
     <li class="menu-item has-dropdown">
-      <button aria-haspopup="true" aria-expanded="false">Archives</button>
+      <button aria-haspopup="true" aria-expanded="false">
+        Archives
+      </button>
       <ul class="dropdown-menu">
-        {
-          Object.keys(contentData).map((year) => (
-            <li class="submenu-item">
-              <a href={`/${year}`}>{year}</a>
-            </li>
-          ))
-        }
+        {Object.keys(contentData).map((year) => (
+          <li class="submenu-item">
+            <a href={`/${year}`}>{year}</a>
+          </li>
+        ))}
       </ul>
     </li>
     <li class="menu-item type-icon">

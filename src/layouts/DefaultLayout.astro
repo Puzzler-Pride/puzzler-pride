@@ -26,9 +26,11 @@ const {
     <SiteMeta
       title={title}
       description={description.substring(0, 100)}
-      url={Astro.site
-        ? `${Astro.site}/${title.toLowerCase().replaceAll(' ', '-')}`
-        : `https://pride.puz.fun/${title.toLowerCase().replaceAll(' ', '-')}`}
+      url={
+        Astro.site
+          ? `${Astro.site}/${title.toLowerCase().replaceAll(' ', '-')}`
+          : `https://pride.puz.fun/${title.toLowerCase().replaceAll(' ', '-')}`
+      }
       image={image}
       author={author}
     />

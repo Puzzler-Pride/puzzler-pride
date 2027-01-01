@@ -49,16 +49,21 @@ const defaultLink = `https://l.puz.fun/pp${year}`
   </div>
   <section class="my-12">
     <div class="container">
-      <h1><span class="text-gradient">{year}: {yearMeta.tagline}</span></h1><br />
-      <p>Get the PDF over at <a href={defaultLink}>The Griddle</a>.</p>
-      {
-        String(year) === '2025' ? (
-          <p style="color: red;">
-            Errata: We have unfortunately discovered multiple solutions to Cipher X-Sums by Gene. A replacement puzzle
-            will be released in the near future. Sorry for any convenience!
-          </p>
-        ) : null
-      }
+      <h1>
+        <span class="text-gradient">
+          {year}: {yearMeta.tagline}
+        </span>
+      </h1>
+      <br />
+      <p>
+        Get the PDF over at <a href={defaultLink}>The Griddle</a>.
+      </p>
+      {String(year) === '2025' ? (
+        <p style="color: red;">
+          Errata: We have unfortunately discovered multiple solutions to Cipher X-Sums by Gene. A replacement puzzle
+          will be released in the near future. Sorry for any convenience!
+        </p>
+      ) : null}
     </div>
   </section>
   <section class="my-24">
@@ -88,53 +93,51 @@ const defaultLink = `https://l.puz.fun/pp${year}`
             </tr>
           </thead>
           <tbody>
-            {
-              puzzles.map((puzzle) => (
-                <tr>
-                  <td>
-                    <strong>{puzzle.name}</strong>
-                  </td>
-                  <td>{puzzle.author}</td>
-                  <td>{puzzle.category}</td>
-                  <td>{puzzle.genre}</td>
-                  <td class="text-center">{puzzle.difficulty}</td>
-                  <td>
-                    {puzzle.link ? (
-                      <a href={puzzle['link']} class="button size-small behavior-full">
-                        {puzzle.linkText || 'Solve Online'}
-                      </a>
-                    ) : (
-                      <a href={defaultLink} class="button size-small color-secondary behavior-full">
-                        PDF Only
-                      </a>
-                    )}
-                  </td>
-                  <td>
-                    {puzzle.downloadURL ? (
-                      <a href={puzzle['downloadURL']} class="button size-small behavior-full">
-                        {puzzle.downloadText || 'Download'}
-                      </a>
-                    ) : (
-                      ''
-                    )}
-                  </td>
-                  <td>
-                    {puzzle.answerCheckURL ? (
-                      <a href={puzzle['answerCheckURL']} class="button size-small behavior-full">
-                        Check Answer
-                      </a>
-                    ) : String(year) === '2025' ? (
-                      <a href={defaultLink} class="button size-small color-secondary behavior-full">
-                        PDF Answer Key Only
-                      </a>
-                    ) : (
-                      ''
-                    )}
-                  </td>
-                  <td>Page {puzzle.pdfPage}</td>
-                </tr>
-              ))
-            }
+            {puzzles.map((puzzle) => (
+              <tr>
+                <td>
+                  <strong>{puzzle.name}</strong>
+                </td>
+                <td>{puzzle.author}</td>
+                <td>{puzzle.category}</td>
+                <td>{puzzle.genre}</td>
+                <td class="text-center">{puzzle.difficulty}</td>
+                <td>
+                  {puzzle.link ? (
+                    <a href={puzzle['link']} class="button size-small behavior-full">
+                      {puzzle.linkText || 'Solve Online'}
+                    </a>
+                  ) : (
+                    <a href={defaultLink} class="button size-small color-secondary behavior-full">
+                      PDF Only
+                    </a>
+                  )}
+                </td>
+                <td>
+                  {puzzle.downloadURL ? (
+                    <a href={puzzle['downloadURL']} class="button size-small behavior-full">
+                      {puzzle.downloadText || 'Download'}
+                    </a>
+                  ) : (
+                    ''
+                  )}
+                </td>
+                <td>
+                  {puzzle.answerCheckURL ? (
+                    <a href={puzzle['answerCheckURL']} class="button size-small behavior-full">
+                      Check Answer
+                    </a>
+                  ) : String(year) === '2025' ? (
+                    <a href={defaultLink} class="button size-small color-secondary behavior-full">
+                      PDF Answer Key Only
+                    </a>
+                  ) : (
+                    ''
+                  )}
+                </td>
+                <td>Page {puzzle.pdfPage}</td>
+              </tr>
+            ))}
           </tbody>
         </table>
       </ResponsiveTable>
